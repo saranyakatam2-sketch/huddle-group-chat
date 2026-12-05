@@ -65,7 +65,7 @@ async function askAI(messages, system) {
     const error = new Error('AI Copilot is not configured yet. Add your OPENAI_API_KEY to the .env file, then restart Huddle.');
     error.status = 503; throw error;
   }
-  const response = await fetch('https://googleapis.com', {
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model: process.env.OPENAI_MODEL || 'gpt-4o-mini', temperature: 0.2,

@@ -1,0 +1,22 @@
+HUDDLE AI COPILOT EDITION — QUICK START
+
+1. Extract this ZIP.
+2. In VS Code, choose File > Open Folder.
+3. Open the inner folder named group-chat-application (the one containing package.json and server.js).
+4. Open Terminal > New Terminal.
+5. In PowerShell run: npm.cmd install
+   In Command Prompt run: npm install
+6. Start the website:
+   PowerShell: npm.cmd start
+   Command Prompt: npm start
+7. Open http://localhost:3000 in Chrome or Edge.
+
+AI COPILOT SETUP
+- Copy .env.example to a new file named .env beside server.js.
+- Ask a teacher or parent/guardian to help configure an AI API account and usage limits.
+- Put the private API key after OPENAI_API_KEY= in .env.
+- Do not put the key in public/app.js, screenshots, chat messages or a shared ZIP.
+- Restart the server after saving .env.
+- Without a key, Huddle's normal messaging features still work, but AI Copilot actions will not run.
+
+For full instructions, read README.md.

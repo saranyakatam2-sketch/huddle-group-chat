@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Huddle · Group Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark">◈</div>
+      <div class="brand-name">huddle<span>.</span></div>
+      <p class="brand-tagline">Good conversations make great things happen.</p>
+      <div class="auth-art">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="chat-bubble bubble-a">Hey team! 👋</div><div class="chat-bubble bubble-b">Project update is ready ✨</div>
+        <div class="art-people"><span>SK</span><span>AR</span><span>JD</span><span>+8</span></div>
+      </div>
+      <div class="brand-foot">A calmer space for team communication</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand"><span class="brand-mark small">◈</span> huddle<span>.</span></div>
+        <div class="eyebrow">YOUR SPACE. YOUR PEOPLE.</div>
+        <h1 id="authTitle">Welcome back</h1>
+        <p id="authSubtitle" class="muted">Sign in to pick up where your team left off.</p>
+        <form id="authForm">
+          <label id="nameField" class="field hidden">Full name<input id="nameInput" type="text" placeholder="Your name" autocomplete="name"></label>
+          <label class="field">Email address<input id="emailInput" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+          <label class="field">Password<input id="passwordInput" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password"></label>
+          <button class="primary-btn full" type="submit" id="authSubmit">Sign in <span>→</span></button>
+        </form>
+        <p class="switch-auth"><span id="switchText">New to Connectly?</span> <button id="switchAuth" class="text-btn">Create an account</button></p>
+        <div class="auth-note"><span>🔒</span> Your conversations belong to your group.</div>
+      </div>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="brand-mark small">◈</span><span>huddle<span class="brand-dot">.</span></span></div>
+      <div class="workspace-label">WORKSPACE <span class="online-dot"></span></div>
+      <button class="nav-item active" id="allChatsBtn"><span class="nav-icon">▦</span> All conversations <span class="nav-count" id="totalCount">0</span></button>
+      <button class="nav-item join-nav" id="joinGroupSideBtn"><span class="nav-icon">＋</span> Join with invite code</button>
+      <div class="side-section-head"><span>YOUR GROUPS</span><button id="addGroupBtn" class="icon-btn" title="Create group">＋</button></div>
+      <div id="groupList" class="group-list"><div class="empty-side">Create a group to get started.</div></div>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-spark">✦</div><strong>Make space for ideas.</strong><p>Bring your people together and keep every update in one place.</p></div>
+        <button class="profile-mini" id="profileBtn"><span class="avatar avatar-purple" id="profileAvatar">U</span><span class="profile-info"><strong id="profileName">User</strong><small id="profileEmail">user@email.com</small></span><span class="more-dots">•••</span></button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar"><div><div class="breadcrumb">Workspace <span>/</span> <strong id="crumbTitle">All conversations</strong></div><div class="topbar-sub" id="topbarSub">Your teams, all in one place.</div></div><div class="top-actions"><button class="top-icon" id="notificationBtn" title="Notifications">♧<i id="notificationDot" class="notification-dot hidden"></i></button><button class="new-group-btn join-top-btn" id="joinTopBtn">↗ <span>Join group</span></button><button class="new-group-btn" id="topCreateBtn">＋ <span>New group</span></button></div></header>
+      <section id="welcomePanel" class="welcome-panel"><div class="welcome-copy"><div class="eyebrow">YOUR TEAM HUB</div><h1>Make teamwork<br><span>feel effortless.</span></h1><p>Start a conversation, share an idea, or bring your group together. Everything important stays in one place.</p><div class="welcome-actions"><button class="primary-btn" id="welcomeCreate">Create a group <span>→</span></button><button class="secondary-btn" id="welcomeJoin">Join with a code</button></div></div><div class="welcome-visual"><div class="visual-glow"></div><div class="visual-card card-back"><div class="mini-lines"></div></div><div class="visual-card card-front"><div class="visual-head"><span class="tiny-avatar">✦</span><span><b>Creative team</b><small>8 members · Active now</small></span><span class="visual-online"></span></div><div class="demo-message left"><span class="demo-avatar">M</span><div><small>Maya</small><p>New ideas are coming together ✨</p></div></div><div class="demo-message right"><div><small>You</small><p>Love this direction!</p></div></div><div class="demo-message left"><span class="demo-avatar teal">A</span><div><small>Alex</small><p>Let's share the next steps.</p></div></div><div class="demo-input">Write a message… <span>➤</span></div></div><div class="floating-pill">●  All caught up</div></div></section>
+      <section id="emptyGroups" class="empty-groups hidden"><div class="empty-illustration">✧</div><h2>Your conversations start here</h2><p>Create a group for your project or join one with an invite code.</p><button class="primary-btn" id="emptyCreate">Create your first group →</button></section>
+      <section id="chatLayout" class="chat-layout hidden">
+        <div class="chat-main"><div class="chat-heading"><div class="group-avatar" id="activeGroupAvatar">G</div><div class="group-heading-copy"><h2 id="activeGroupName">Group name</h2><p id="activeGroupMeta">0 members</p></div><div class="chat-heading-actions"><button class="soft-icon" id="searchMessagesBtn" title="Search messages">⌕</button><button class="soft-icon copilot-trigger" id="copilotBtn" title="Open AI Copilot">✦ AI</button><button class="soft-icon" id="callBtn" title="Start group audio/video call">📹</button><button class="soft-icon" id="copyCodeBtn" title="Copy invite code">♧</button><button class="soft-icon" id="groupInfoBtn" title="Group information">ⓘ</button></div></div>
+          <div id="messages" class="messages-area"><div class="day-divider"><span>Today</span></div></div>
+          <form id="messageForm" class="composer"><label class="attach-btn" title="Attach a file">＋<input type="file" id="fileInput" hidden accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx"></label><input id="messageInput" type="text" placeholder="Write a message…" maxlength="4000" autocomplete="off"><span class="composer-hint">Enter ↵</span><button class="send-btn" type="submit" aria-label="Send message">➤</button></form><div class="composer-foot">Be kind. Keep it helpful. <span>Files up to 8 MB</span></div>
+        </div>
+        <aside class="details-panel"><div class="details-top"><span>GROUP DETAILS</span><button class="icon-btn" id="closeDetails">×</button></div><div class="details-hero"><div class="details-avatar" id="detailsAvatar">G</div><h3 id="detailsName">Group name</h3><p id="detailsDescription">A place to share updates.</p><span class="member-chip" id="memberCount">0 members</span></div><div class="invite-box"><div><strong>Invite with code</strong><small>Share this code with your teammates</small></div><div class="invite-code"><b id="inviteCode">------</b><button id="copyInviteBtn">Copy</button></div><small class="invite-help">Members can paste this code using “Join with invite code”. Group limit: 20 members.</small></div><div class="members-title"><strong>Members</strong><span id="memberCountSmall">0</span></div><div id="memberList" class="member-list"></div><div class="admin-tools" id="adminTools"><button class="outline-action" id="editGroupBtn">✎ Edit group details</button><button class="outline-action" id="reportsBtn">⚑ Review reported messages</button></div><button class="leave-btn" id="leaveGroupBtn">Leave this group</button></aside>
+      </section>
+      <section id="allGroupsPanel" class="all-groups-panel hidden"><div class="section-title-row"><div><div class="eyebrow">YOUR WORKSPACES</div><h2>All conversations</h2><p>Jump back into a group or create a new space.</p></div><button class="primary-btn" id="allCreateBtn">＋ Create group</button></div><div id="groupCards" class="group-cards"></div></section>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden"><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+</body>
+</html>
